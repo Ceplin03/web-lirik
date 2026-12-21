@@ -2,6 +2,8 @@
 
 Automated lyric-to-music synchronization and reference-styled lyric video generator.
 
+![Lyric Sync Studio Preview](docs/screenshots/preview.png)
+
 ## Features
 - **3 Alignment Engines**:
   - `hybrid` (recommended with Gemini API key): Combines **Google Gemini Audio** (`gemini-3.5-flash` / `gemini-3.5-flash-lite` / `gemini-3.8-flash`) structural understanding with **Whisper Phonetic DP** + **Vocal-Band Onset Snapping** (`250Hz–3500Hz`).
