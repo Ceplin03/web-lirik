@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyric Sync Studio</title>
+  <style>
+    @font-face {
+      font-family: 'RefBrushFont';
+      src: url('/api/font') format('truetype');
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0c0a16;
+      --panel: #151126;
+      --panel-2: #1c1733;
+      --border: #2c244b;
+      --text: #f3effa;
+      --muted: #a699c2;
+      --accent: #e06a52;
+      --accent-2: #9b5de5;
+      --ok: #38d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: linear-gradient(90deg, #16102b, #2b183d 60%, #442235);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+    .brand .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 495px 1fr;
+      min-height: 0;
+    }
+
+    .left-col {
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--panel);
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      padding: 14px 18px;
+      gap: 12px;
+      min-height: 0;
+      overflow-y: auto;
+      background: radial-gradient(circle at 60% 100%, rgba(194, 98, 88, 0.14), transparent 55%), var(--bg);
+    }
+
+    .card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .col { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 110px; }
+
+    label { font-size: 11px; color: var(--muted); }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      background: #0e0b1b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-2);
+    }
+
+    button {
+      background: #272047;
+      color: var(--text);
+      border: 1px solid #3c326a;
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    button:hover { background: #332a5c; }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      border-color: transparent;
+      color: #fff;
+    }
+    button.primary:hover { filter: brightness(1.08); }
+    button.tap-active {
+      background: #b91c1c;
+      border-color: #f87171;
+      animation: pulse 1.1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(248,113,113,0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(248,113,113,0); }
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .progress-wrap {
+      flex: 1;
+      height: 8px;
+      background: #0d0a18;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      transition: width 0.2s ease;
+    }
+    .progress-pct {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 38px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .status-text {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      min-height: 15px;
+    }
+
+    .lyrics-toolbar {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: #120e22;
+      flex-wrap: wrap;
+    }
+
+    .lyrics-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px;
+    }
+
+    .lyric-row {
+      display: grid;
+      grid-template-columns: 28px 66px 66px 1fr auto;
+      gap: 6px;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      margin-bottom: 4px;
+      background: rgba(255,255,255,0.02);
+      cursor: pointer;
+    }
+    .lyric-row:hover { background: rgba(155, 93, 229, 0.1); }
+    .lyric-row.active {
+      background: rgba(224, 106, 82, 0.18);
+      border-color: var(--accent);
+    }
+    .lyric-row.tap-target {
+      border-color: var(--warn);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .idx-badge {
+      font-size: 10px;
+      color: var(--muted);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-input {
+      width: 64px;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      padding: 4px 4px !important;
+      font-size: 11px !important;
+    }
+    .line-text-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .line-text-input {
+      width: 100%;
+      background: transparent !important;
+      border-color: transparent !important;
+      padding: 2px 4px !important;
+      font-size: 12px !important;
+    }
+    .line-text-input:focus {
+      background: #0e0b1b !important;
+      border-color: var(--accent-2) !important;
+    }
+    .line-meta {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding-left: 4px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .conf-dot {
+      width: 7px; height: 7px; border-radius: 50%; display: inline-block;
+    }
+    .nudge-btns { display: flex; gap: 3px; }
+    .nudge-btns button { padding: 3px 6px; font-size: 10px; }
+
+    .preview-stage {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      background: #191330;
+    }
+    canvas#videoCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .transport {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .time-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 105px;
+    }
+
+    .waveform-box {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      background: #120e22;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      cursor: crosshair;
+    }
+    canvas#waveformCanvas {
+      width: 100%;
+      height: 76px;
+      display: block;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(5, 4, 12, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(680px, 95vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .modal textarea {
+      height: 210px;
+      font-family: ui-monospace, Consolas, monospace;
+      resize: vertical;
+    }
+    .drop-box {
+      border: 1.5px dashed #4a3d7a;
+      border-radius: 8px;
+      padding: 12px;
+      background: #0f0c1d;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .drop-box strong { font-size: 12px; color: var(--text); }
+    .template-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(155, 93, 229, 0.14);
+      border: 1px solid rgba(155, 93, 229, 0.35);
+      color: #dfd4f7;
+    }
+
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; overflow-y: auto; }
+      body { height: auto; overflow: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Lyric Sync Studio</span>
+      <span class="template-pill">Template: Edo SZ + Twilight Mountain</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="primary" onclick="openNewProjectModal()">+ Mulai Baru (Upload Musik &amp; Lirik)</button>
+      <button type="button" onclick="openRawLyricsModal()">Edit Teks Lirik</button>
+      <button type="button" onclick="exportSubs('lrc')">Export .LRC</button>
+      <button type="button" onclick="exportSubs('srt')">Export .SRT</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT COLUMN: SYNC + LINE EDITOR -->
+    <section class="left-col">
+      <div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;">
+        <div class="row">
+          <div class="col" style="flex: 1.2;">
+            <label>Alignment Engine</label>
+            <select id="engineSelect">
+              <option value="auto" selected>Auto (Hybrid: Gemini + Whisper + Onset)</option>
+              <option value="hybrid">Hybrid (Gemini + Whisper + Onset)</option>
+              <option value="gemini">Google Gemini Audio AI</option>
+              <option value="whisper">Local Whisper + Onset DP (Offline)</option>
+            </select>
+          </div>
+          <div class="col" style="flex: 0.7;">
+            <label>Whisper Model</label>
+            <select id="whisperModel">
+              <option value="base" selected>base (cepat)</option>
+              <option value="small">small (akurat)</option>
+              <option value="tiny">tiny (kilat)</option>
+            </select>
+          </div>
+          <div class="col" style="flex: 0.5;">
+            <label>Bahasa</label>
+            <input id="langInput" type="text" value="id" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col" style="flex: 1.25;">
+            <label>Gemini API Key <span id="envKeyBadge" style="color:var(--ok);"></span></label>
+            <input id="geminiKey" type="password" placeholder="Kosongkan jika sudah aktif di .env" />
+          </div>
+          <div class="col" style="flex: 1.0;">
+            <label>Model Gemini</label>
+            <select id="geminiModel">
+              <option value="gemini-3.5-flash" selected>gemini-3.5-flash</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+              <option value="gemini-flash-latest">gemini-flash-latest</option>
+              <option value="gemini-flash-lite-latest">gemini-flash-lite-latest</option>
+              <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+            </select>
+          </div>
+          <div style="align-self: flex-end;">
+            <button id="syncBtn" class="primary" onclick="runAutoSync()">Auto-Sync Lirik</button>
+          </div>
+        </div>
+
+        <div class="progress-row">
+          <div class="progress-wrap"><div id="syncProgressBar" class="progress-bar"></div></div>
+          <span id="syncProgressPct" class="progress-pct">0%</span>
+        </div>
+        <div id="syncStatus" class="status-text">Siap.</div>
+      </div>
+
+      <div class="lyrics-toolbar">
+        <div class="row" style="gap:5px;">
+          <button id="tapSyncBtn" onclick="toggleTapSync()" title="Putar lagu & tekan Spasi setiap baris dimulai">Tap-Sync (Space)</button>
+          <button onclick="shiftAllLines(-0.05)">Semua -50ms</button>
+          <button onclick="shiftAllLines(0.05)">Semua +50ms</button>
+        </div>
+        <span id="lineCountLabel" style="font-size:11px;color:var(--muted);">0 baris</span>
+      </div>
+
+      <div id="lyricsList" class="lyrics-list"></div>
+    </section>
+
+    <!-- RIGHT COLUMN: LIVE VIDEO PREVIEW + WAVEFORM + RENDER -->
+    <section class="right-col">
+      <div class="preview-stage">
+        <canvas id="videoCanvas" width="1280" height="720"></canvas>
+      </div>
+
+      <div class="transport">
+        <button id="playPauseBtn" class="primary" onclick="togglePlay()">▶ Play</button>
+        <button onclick="seekRelative(-5)">-5s</button>
+        <button onclick="seekRelative(5)">+5s</button>
+        <span id="timeReadout" class="time-readout">00:00.0 / 00:00.0</span>
+        <span id="audioNameLabel" style="font-size:11px;color:var(--muted);margin-left:auto;"></span>
+      </div>
+
+      <div class="waveform-box" id="waveformBox" title="Klik di mana saja pada waveform untuk lompat ke detik tersebut">
+        <canvas id="waveformCanvas" width="900" height="76"></canvas>
+      </div>
+
+      <div class="card" style="max-width:860px; width:100%; margin:0 auto;">
+        <div class="section-title">
+          <span>Export Video MP4 (Template Font &amp; Background Aktif)</span>
+          <span id="downloadLinkWrap"></span>
+        </div>
+        <div class="row">
+          <div class="col">
+            <label>Judul Lagu (Intro Card)</label>
+            <input id="titleInput" type="text" value="BELI GENGSI" />
+          </div>
+          <div class="col">
+            <label>Artis / Subjudul</label>
+            <input id="artistInput" type="text" placeholder="Opsional (mis. THE 1975)" />
+          </div>
+          <div class="col" style="flex:0.7;">
+            <label>Resolusi</label>
+            <select id="resSelect">
+              <option value="1920x1080" selected>1080p (1920×1080)</option>
+              <option value="1280x720">720p (1280×720)</option>
+            </select>
+          </div>
+          <div class="col" style="flex:0.45;">
+            <label>FPS</label>
+            <select id="fpsSelect">
+              <option value="30" selected>30</option>
+              <option value="60">60</option>
+            </select>
+          </div>
+          <label style="display:flex;align-items:center;gap:5px;padding-top:14px;cursor:pointer;">
+            <input id="uppercaseCheck" type="checkbox" checked /> Huruf Kapital
+          </label>
+          <div style="align-self:flex-end;">
+            <button id="renderBtn" class="primary" onclick="runRenderVideo()">Render MP4</button>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-wrap"><div id="renderProgressBar" class="progress-bar"></div></div>
+          <span id="renderProgressPct" class="progress-pct">0%</span>
+        </div>
+        <div id="renderStatus" class="status-text">Menunggu render.</div>
+      </div>
+
+      <audio id="audioEl" crossorigin="anonymous" preload="auto"></audio>
+    </section>
+  </main>
+
+  <!-- MULAI BARU (NEW PROJECT) MODAL -->
+  <div id="newProjectModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="section-title" style="margin-bottom:0;">
+        <span style="font-size:13px;color:var(--text);">+ Mulai Proyek Baru (Upload Musik &amp; Lirik)</span>
+        <button type="button" onclick="closeNewProjectModal()">Tutup</button>
+      </div>
+      <div class="template-pill" style="align-self:flex-start;">
+        Font (Edo SZ Brush) &amp; Background Twilight Mountain tetap memakai template referensi
+      </div>
+
+      <div class="drop-box">
+        <strong>1. Pilih File Musik (.mp3, .wav, .m4a, .ogg, .flac)</strong>
+        <input id="npAudioFile" type="file" accept="audio/*" />
+      </div>
+
+      <div class="drop-box">
+        <strong>2. Pilih File Lirik (.txt) atau Tempel Lirik Langsung</strong>
+        <input id="npLyricsFile" type="file" accept=".txt,text/plain" />
+        <textarea id="npLyricsText" placeholder="(Verse 1)&#10;Tulis atau tempel lirik lagu di sini jika tidak upload file .txt..."></textarea>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>Judul Lagu (Intro Card)</label>
+          <input id="npTitle" type="text" placeholder="Otomatis dari nama file musik" />
+        </div>
+        <div class="col">
+          <label>Artis / Subjudul (Opsional)</label>
+          <input id="npArtist" type="text" placeholder="Contoh: THE 1975" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>Engine Sinkronisasi</label>
+          <select id="npEngine">
+            <option value="auto" selected>Auto (Hybrid: Gemini + Whisper + Onset)</option>
+            <option value="gemini">Google Gemini Audio AI</option>
+            <option value="whisper">Local Whisper + Onset DP (Offline)</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Model Gemini</label>
+          <select id="npGeminiModel">
+            <option value="gemini-3.5-flash" selected>gemini-3.5-flash</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+            <option value="gemini-flash-latest">gemini-flash-latest</option>
+            <option value="gemini-flash-lite-latest">gemini-flash-lite-latest</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <div class="progress-row">
+          <div class="progress-wrap"><div id="npProgressBar" class="progress-bar"></div></div>
+          <span id="npProgressPct" class="progress-pct">0%</span>
+        </div>
+        <div id="npStatus" class="status-text">Pilih file musik dan lirik untuk memulai.</div>
+      </div>
+
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" onclick="closeNewProjectModal()">Batal</button>
+        <button id="npStartBtn" type="button" class="primary" onclick="submitNewProject()">Upload &amp; Mulai Sinkronisasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RAW LYRICS MODAL -->
+  <div id="rawModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="section-title">
+        <span>Edit Teks Lirik Mentah</span>
+        <button onclick="closeRawLyricsModal()">Tutup</button>
+      </div>
+      <textarea id="rawLyricsTextarea"></textarea>
+      <div class="row" style="justify-content:flex-end;">
+        <button onclick="applyRawLyricsOnly()">Simpan Teks Saja</button>
+        <button class="primary" onclick="applyAndSyncRawLyrics()">Simpan &amp; Auto-Sync</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      audioPath: '',
+      referenceImage: '',
+      rawLyrics: '',
+      lines: [],
+      peaks: [],
+      duration: 0,
+      tapMode: false,
+      tapCursor: 0,
+      ridgePoints: null,
+      fontLoaded: false,
+    };
+
+    const audioEl = document.getElementById('audioEl');
+    const videoCanvas = document.getElementById('videoCanvas');
+    const vctx = videoCanvas.getContext('2d');
+    const waveCanvas = document.getElementById('waveformCanvas');
+    const wctx = waveCanvas.getContext('2d');
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const m = Math.floor(sec / 60);
+      const s = (sec % 60).toFixed(1).padStart(4, '0');
+      return `${String(m).padStart(2, '0')}:${s}`;
+    }
+
+    function setProgress(barId, pctId, statusId, pctFloat, msg) {
+      const pct = Math.max(0, Math.min(100, Math.round((pctFloat || 0) * 100)));
+      document.getElementById(barId).style.width = `${pct}%`;
+      document.getElementById(pctId).textContent = `${pct}%`;
+      if (msg !== undefined && statusId) {
+        document.getElementById(statusId).textContent = msg;
+      }
+    }
+
+    async function init() {
+      try {
+        await document.fonts.load('48px RefBrushFont');
+        state.fontLoaded = true;
+      } catch (e) {}
+
+      const res = await fetch('/api/defaults');
+      const data = await res.json();
+      state.audioPath = data.audio_path || '';
+      state.referenceImage = data.reference_image || '';
+      state.rawLyrics = data.lyrics_text || '';
+      document.getElementById('rawLyricsTextarea').value = state.rawLyrics;
+      document.getElementById('titleInput').value = (data.title_guess || 'BELI GENGSI').toUpperCase();
+      document.getElementById('audioNameLabel').textContent = data.audio_name || '';
+      if (data.has_env_gemini_key) {
+        document.getElementById('envKeyBadge').textContent = '(aktif dari .env)';
+      }
+
+      await extractRidgeFromReference();
+
+      if (data.cached_lines && Array.isArray(data.cached_lines) && data.cached_lines.length) {
+        state.lines = data.cached_lines;
+        setProgress('syncProgressBar', 'syncProgressPct', 'syncStatus', 1, `Timing tersimpan dimuat (${state.lines.length} baris).`);
+      } else if (state.rawLyrics) {
+        const parsed = await fetch('/api/parse-lyrics', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lyrics_text: state.rawLyrics }),
+        }).then(r => r.json());
+        state.lines = parsed.lines || [];
+      }
+
+      renderLyricsList();
+      if (state.audioPath) {
+        await loadAudioAndWaveform(state.audioPath);
+      }
+      requestAnimationFrame(drawLoop);
+    }
+
+    async function extractRidgeFromReference() {
+      if (!state.referenceImage) return;
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = img.width;
+          c.height = img.height;
+          const cx = c.getContext('2d');
+          cx.drawImage(img, 0, 0);
+          const pixels = cx.getImageData(0, 0, c.width, c.height).data;
+          const pts = [];
+          const maxX = Math.floor(c.width * 0.85);
+          const yStart = Math.floor(c.height * 0.82);
+          for (let x = 0; x < c.width; x++) {
+            if (x >= maxX) {
+              pts.push(pts.length ? pts[pts.length - 1] : 0.93);
+              continue;
+            }
+            let found = 0.95;
+            for (let y = yStart; y < c.height; y++) {
+              const idx = (y * c.width + x) * 4;
+              const lum = (pixels[idx] + pixels[idx + 1] + pixels[idx + 2]) / 3;
+              if (lum < 26) {
+                found = y / c.height;
+                break;
+              }
+            }
+            pts.push(found);
+          }
+          state.ridgePoints = pts;
+          resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = `/api/reference-image?path=${encodeURIComponent(state.referenceImage)}`;
+      });
+    }
+
+    async function loadAudioAndWaveform(audioPath) {
+      audioEl.pause();
+      updatePlayBtn();
+      audioEl.src = `/api/audio?path=${encodeURIComponent(audioPath)}`;
+      const wf = await fetch(`/api/waveform?path=${encodeURIComponent(audioPath)}`).then(r => r.json());
+      state.peaks = wf.peaks || [];
+      state.duration = wf.duration || 0;
+      if (state.lines.length && state.lines.every(l => !l.end)) {
+        const step = (state.duration || 180) / state.lines.length;
+        state.lines.forEach((l, i) => {
+          l.start = Number((i * step).toFixed(2));
+          l.end = Number(((i + 0.9) * step).toFixed(2));
+        });
+        renderLyricsList();
+      }
+      drawWaveform();
+    }
+
+    // --- MULAI BARU MODAL ---
+    function openNewProjectModal() {
+      setProgress('npProgressBar', 'npProgressPct', 'npStatus', 0, 'Pilih file musik dan lirik untuk memulai.');
+      document.getElementById('npEngine').value = document.getElementById('engineSelect').value;
+      document.getElementById('npGeminiModel').value = document.getElementById('geminiModel').value;
+      document.getElementById('newProjectModal').classList.add('open');
+    }
+    function closeNewProjectModal() {
+      document.getElementById('newProjectModal').classList.remove('open');
+    }
+
+    document.getElementById('npAudioFile').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (f && !document.getElementById('npTitle').value.trim()) {
+        const stem = f.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+        document.getElementById('npTitle').value = stem.toUpperCase();
+      }
+    });
+
+    document.getElementById('npLyricsFile').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (f) {
+        document.getElementById('npLyricsText').value = await f.text();
+      }
+    });
+
+    function uploadWithProgress(formData, onProgress) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '/api/upload');
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable && onProgress) {
+            onProgress(ev.loaded / ev.total);
+          }
+        };
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve(JSON.parse(xhr.responseText));
+          } else {
+            reject(new Error(`Upload gagal (${xhr.status})`));
+          }
+        };
+        xhr.onerror = () => reject(new Error('Koneksi upload gagal'));
+        xhr.send(formData);
+      });
+    }
+
+    async function submitNewProject() {
+      const audioFile = document.getElementById('npAudioFile').files[0];
+      const lyricsFile = document.getElementById('npLyricsFile').files[0];
+      const lyricsRaw = document.getElementById('npLyricsText').value.trim();
+
+      if (!audioFile) return alert('Silakan pilih file musik (.mp3 / .wav) terlebih dahulu.');
+      if (!lyricsFile && !lyricsRaw) return alert('Silakan upload file lirik (.txt) atau tempel teks lirik lagu.');
+
+      const btn = document.getElementById('npStartBtn');
+      btn.disabled = true;
+
+      try {
+        const fd = new FormData();
+        fd.append('audio', audioFile);
+        if (lyricsFile) fd.append('lyrics', lyricsFile);
+        if (lyricsRaw) fd.append('lyrics_text', lyricsRaw);
+
+        setProgress('npProgressBar', 'npProgressPct', 'npStatus', 0.02, 'Mengunggah musik & lirik...');
+        const up = await uploadWithProgress(fd, (frac) => {
+          const scaled = frac * 0.20;
+          setProgress('npProgressBar', 'npProgressPct', 'npStatus', scaled, `Mengunggah file... (${Math.round(frac * 100)}%)`);
+          setProgress('syncProgressBar', 'syncProgressPct', 'syncStatus', scaled, `Mengunggah file... (${Math.round(frac * 100)}%)`);
+        });
+
+        // Reset workspace ke proyek baru
+        state.audioPath = up.audio_path;
+        state.rawLyrics = up.lyrics_text || lyricsRaw;
+        state.lines = up.lines || [];
+        document.getElementById('rawLyricsTextarea').value = state.rawLyrics;
+        document.getElementById('audioNameLabel').textContent = up.audio_name || audioFile.name;
+
+        const customTitle = document.getElementById('npTitle').value.trim() || up.title_guess || 'UNTITLED';
+        const customArtist = document.getElementById('npArtist').value.trim();
+        document.getElementById('titleInput').value = customTitle.toUpperCase();
+        document.getElementById('artistInput').value = customArtist;
+        document.getElementById('downloadLinkWrap').innerHTML = '';
+        setProgress('renderProgressBar', 'renderProgressPct', 'renderStatus', 0, 'Menunggu render.');
+
+        // Terapkan pilihan engine & model ke panel utama
+        document.getElementById('engineSelect').value = document.getElementById('npEngine').value;
+        document.getElementById('geminiModel').value = document.getElementById('npGeminiModel').value;
+
+        renderLyricsList();
+        await loadAudioAndWaveform(state.audioPath);
+
+        // Jalankan Auto-Sync dengan progress bar bersama (20% -> 100%)
+        setProgress('npProgressBar', 'npProgressPct', 'npStatus', 0.22, 'Memulai sinkronisasi otomatis...');
+        await runAutoSync((pct, msg) => {
+          const totalPct = 0.20 + pct * 0.80;
+          setProgress('npProgressBar', 'npProgressPct', 'npStatus', totalPct, msg);
+        });
+
+        closeNewProjectModal();
+      } catch (err) {
+        setProgress('npProgressBar', 'npProgressPct', 'npStatus', 0, `Error: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderLyricsList() {
+      const container = document.getElementById('lyricsList');
+      document.getElementById('lineCountLabel').textContent = `${state.lines.length} baris`;
+      container.innerHTML = '';
+
+      state.lines.forEach((ln, idx) => {
+        const row = document.createElement('div');
+        row.className = 'lyric-row';
+        row.dataset.idx = idx;
+
+        const conf = Number(ln.confidence ?? 1);
+        const confColor = conf >= 0.7 ? 'var(--ok)' : conf >= 0.45 ? 'var(--warn)' : 'var(--danger)';
+
+        row.innerHTML = `
+          <span class="idx-badge">${idx + 1}</span>
+          <input class="time-input" type="number" step="0.05" value="${Number(ln.start).toFixed(2)}" data-field="start" />
+          <input class="time-input" type="number" step="0.05" value="${Number(ln.end).toFixed(2)}" data-field="end" />
+          <div class="line-text-cell">
+            <input class="line-text-input" type="text" value="${escapeHtml(ln.text)}" data-field="text" />
+            <div class="line-meta">
+              <span class="conf-dot" style="background:${confColor};" title="Akurasi: ${Math.round(conf * 100)}%"></span>
+              <span>${escapeHtml(ln.section || 'Lirik')}</span>
+            </div>
+          </div>
+          <div class="nudge-btns">
+            <button type="button" title="Geser -50ms">◀</button>
+            <button type="button" title="Geser +50ms">▶</button>
+          </div>
+        `;
+
+        row.addEventListener('click', (ev) => {
+          if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'BUTTON') return;
+          if (state.tapMode) {
+            state.tapCursor = idx;
+            highlightTapTarget();
+          } else {
+            audioEl.currentTime = Math.max(0, Number(ln.start) - 0.15);
+            if (audioEl.paused) audioEl.play();
+            updatePlayBtn();
+          }
+        });
+
+        const inputs = row.querySelectorAll('input');
+        inputs[0].addEventListener('change', (e) => { ln.start = Math.max(0, parseFloat(e.target.value) || 0); drawWaveform(); });
+        inputs[1].addEventListener('change', (e) => { ln.end = Math.max(ln.start + 0.1, parseFloat(e.target.value) || 0); drawWaveform(); });
+        inputs[2].addEventListener('input', (e) => { ln.text = e.target.value; });
+
+        const btns = row.querySelectorAll('button');
+        btns[0].addEventListener('click', () => nudgeLine(idx, -0.05));
+        btns[1].addEventListener('click', () => nudgeLine(idx, 0.05));
+
+        container.appendChild(row);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function nudgeLine(idx, delta) {
+      const ln = state.lines[idx];
+      ln.start = Math.max(0, Number((Number(ln.start) + delta).toFixed(3)));
+      ln.end = Math.max(ln.start + 0.25, Number((Number(ln.end) + delta).toFixed(3)));
+      renderLyricsList();
+      drawWaveform();
+    }
+
+    function shiftAllLines(delta) {
+      state.lines.forEach(ln => {
+        ln.start = Math.max(0, Number((Number(ln.start) + delta).toFixed(3)));
+        ln.end = Math.max(ln.start + 0.25, Number((Number(ln.end) + delta).toFixed(3)));
+      });
+      renderLyricsList();
+      drawWaveform();
+    }
+
+    function toggleTapSync() {
+      state.tapMode = !state.tapMode;
+      const btn = document.getElementById('tapSyncBtn');
+      if (state.tapMode) {
+        btn.classList.add('tap-active');
+        btn.textContent = 'Tap-Sync AKTIF (Spasi)';
+        const now = audioEl.currentTime;
+        const found = state.lines.findIndex(l => Number(l.start) >= now - 0.5);
+        state.tapCursor = found >= 0 ? found : 0;
+        if (audioEl.paused) audioEl.play();
+        updatePlayBtn();
+        highlightTapTarget();
+      } else {
+        btn.classList.remove('tap-active');
+        btn.textContent = 'Tap-Sync (Space)';
+        highlightTapTarget();
+      }
+    }
+
+    function highlightTapTarget() {
+      document.querySelectorAll('.lyric-row').forEach((r, i) => {
+        r.classList.toggle('tap-target', state.tapMode && i === state.tapCursor);
+        if (state.tapMode && i === state.tapCursor) {
+          r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && state.tapMode && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        const t = Number(audioEl.currentTime.toFixed(3));
+        const idx = state.tapCursor;
+        if (idx >= state.lines.length) {
+          toggleTapSync();
+          return;
+        }
+        if (idx > 0) {
+          state.lines[idx - 1].end = Math.max(state.lines[idx - 1].start + 0.3, Number((t - 0.04).toFixed(3)));
+        }
+        state.lines[idx].start = t;
+        state.lines[idx].end = Math.max(t + 2.2, state.lines[idx].end);
+        state.lines[idx].confidence = 1.0;
+        state.tapCursor++;
+        renderLyricsList();
+        highlightTapTarget();
+        drawWaveform();
+      }
+    });
+
+    async function runAutoSync(externalProgressCb) {
+      if (!state.audioPath) return alert('Silakan upload file musik terlebih dahulu.');
+      const btn = document.getElementById('syncBtn');
+      btn.disabled = true;
+      setProgress('syncProgressBar', 'syncProgressPct', 'syncStatus', 0.03, 'Memulai sinkronisasi...');
+
+      const payload = {
+        audio_path: state.audioPath,
+        lyrics_text: state.rawLyrics,
+        engine: document.getElementById('engineSelect').value,
+        gemini_api_key: document.getElementById('geminiKey').value.trim() || null,
+        gemini_model: document.getElementById('geminiModel').value,
+        whisper_model: document.getElementById('whisperModel').value,
+        language: document.getElementById('langInput').value.trim() || 'id',
+      };
+
+      const { job_id } = await fetch('/api/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }).then(r => r.json());
+
+      await new Promise((resolve) => {
+        pollJob(job_id, 'syncProgressBar', 'syncProgressPct', 'syncStatus', (job) => {
+          btn.disabled = false;
+          if (job.status === 'done' && job.result?.lines) {
+            state.lines = job.result.lines;
+            renderLyricsList();
+            drawWaveform();
+          }
+          resolve(job);
+        }, externalProgressCb);
+      });
+    }
+
+    async function runRenderVideo() {
+      if (!state.audioPath || !state.lines.length) return alert('Sinkronkan lirik terlebih dahulu sebelum render.');
+      const btn = document.getElementById('renderBtn');
+      btn.disabled = true;
+      document.getElementById('downloadLinkWrap').innerHTML = '';
+      setProgress('renderProgressBar', 'renderProgressPct', 'renderStatus', 0.02, 'Menyiapkan render MP4...');
+
+      const [w, h] = document.getElementById('resSelect').value.split('x').map(Number);
+
+      const payload = {
+        audio_path: state.audioPath,
+        lines: state.lines,
+        title: document.getElementById('titleInput').value.trim(),
+        artist: document.getElementById('artistInput').value.trim(),
+        width: w,
+        height: h,
+        fps: Number(document.getElementById('fpsSelect').value),
+        uppercase: document.getElementById('uppercaseCheck').checked,
+        show_title_card: true,
+        reference_image: state.referenceImage || null,
+      };
+
+      const { job_id } = await fetch('/api/render', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }).then(r => r.json());
+
+      pollJob(job_id, 'renderProgressBar', 'renderProgressPct', 'renderStatus', (job) => {
+        btn.disabled = false;
+        if (job.status === 'done' && job.result?.filename) {
+          const fn = encodeURIComponent(job.result.filename);
+          document.getElementById('downloadLinkWrap').innerHTML =
+            `<a href="/api/download/${fn}" download style="color:var(--ok);font-weight:700;text-decoration:none;">⬇ Download ${escapeHtml(job.result.filename)}</a>`;
+        }
+      });
+    }
+
+    function pollJob(jobId, barId, pctId, statusId, onDone, onTick) {
+      const timer = setInterval(async () => {
+        const job = await fetch(`/api/jobs/${jobId}`).then(r => r.json());
+        const prog = Number(job.progress || 0);
+        const msg = job.status === 'error' ? `Error: ${job.error}` : (job.message || job.status);
+        setProgress(barId, pctId, statusId, prog, msg);
+        if (onTick) onTick(prog, msg);
+        if (job.status === 'done' || job.status === 'error') {
+          clearInterval(timer);
+          onDone(job);
+        }
+      }, 500);
+    }
+
+    function togglePlay() {
+      if (audioEl.paused) audioEl.play();
+      else audioEl.pause();
+      updatePlayBtn();
+    }
+
+    function updatePlayBtn() {
+      document.getElementById('playPauseBtn').textContent = audioEl.paused ? '▶ Play' : '⏸ Pause';
+    }
+
+    function seekRelative(sec) {
+      audioEl.currentTime = Math.max(0, Math.min(state.duration || 9999, audioEl.currentTime + sec));
+    }
+
+    document.getElementById('waveformBox').addEventListener('click', (e) => {
+      if (!state.duration) return;
+      const rect = waveCanvas.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audioEl.currentTime = frac * state.duration;
+    });
+
+    function drawWaveform() {
+      const W = waveCanvas.width;
+      const H = waveCanvas.height;
+      wctx.clearRect(0, 0, W, H);
+
+      const dur = state.duration || 1;
+      state.lines.forEach((ln) => {
+        const x0 = (ln.start / dur) * W;
+        const x1 = (ln.end / dur) * W;
+        wctx.fillStyle = ln.is_instrumental ? 'rgba(155, 93, 229, 0.16)' : 'rgba(224, 106, 82, 0.14)';
+        wctx.fillRect(x0, 0, Math.max(2, x1 - x0), H);
+      });
+
+      const peaks = state.peaks;
+      if (peaks.length) {
+        const barW = W / peaks.length;
+        wctx.fillStyle = '#7e6da8';
+        for (let i = 0; i < peaks.length; i++) {
+          const ph = Math.max(2, peaks[i] * (H * 0.84));
+          wctx.fillRect(i * barW, (H - ph) / 2, Math.max(1, barW * 0.78), ph);
+        }
+      }
+
+      const px = (audioEl.currentTime / dur) * W;
+      wctx.fillStyle = '#ffffff';
+      wctx.fillRect(px - 1, 0, 2, H);
+    }
+
+    function drawReferenceScene(t) {
+      const W = videoCanvas.width;
+      const H = videoCanvas.height;
+
+      const grad = vctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0.0, '#1f1738');
+      grad.addColorStop(0.52, '#563160');
+      grad.addColorStop(0.95, '#c26258');
+      vctx.fillStyle = grad;
+      vctx.fillRect(0, 0, W, H);
+
+      const rad = vctx.createRadialGradient(W * 0.54, H * 0.86, 10, W * 0.54, H * 0.86, W * 0.65);
+      rad.addColorStop(0, 'rgba(225, 115, 90, 0.30)');
+      rad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      vctx.fillStyle = rad;
+      vctx.fillRect(0, 0, W, H);
+
+      vctx.fillStyle = '#070509';
+      vctx.beginPath();
+      vctx.moveTo(0, H);
+      if (state.ridgePoints && state.ridgePoints.length) {
+        const pts = state.ridgePoints;
+        for (let i = 0; i < pts.length; i++) {
+          const x = (i / (pts.length - 1)) * W;
+          vctx.lineTo(x, pts[i] * H);
+        }
+      } else {
+        vctx.lineTo(0, H * 0.93);
+        vctx.lineTo(W, H * 0.92);
+      }
+      vctx.lineTo(W, H);
+      vctx.closePath();
+      vctx.fill();
+
+      const uppercase = document.getElementById('uppercaseCheck').checked;
+      const title = document.getElementById('titleInput').value.trim();
+      const artist = document.getElementById('artistInput').value.trim();
+      const firstStart = state.lines.length ? Number(state.lines[0].start) : 4.0;
+
+      let activeText = '';
+      let subText = '';
+      let alpha = 0;
+      let isTitle = false;
+      let activeIdx = -1;
+
+      if (title && firstStart >= 2.2 && t >= 0.45 && t <= firstStart - 0.45) {
+        isTitle = true;
+        activeText = title;
+        subText = artist;
+        const fi = Math.min(1, (t - 0.45) / 0.45);
+        const fo = Math.min(1, ((firstStart - 0.45) - t) / 0.45);
+        alpha = Math.max(0, Math.min(fi, fo));
+      } else {
+        for (let i = 0; i < state.lines.length; i++) {
+          const ln = state.lines[i];
+          if (t >= ln.start && t <= ln.end) {
+            activeIdx = i;
+            activeText = ln.text;
+            const fi = Math.min(1, (t - ln.start) / 0.14);
+            const fo = Math.min(1, (ln.end - t) / 0.16);
+            alpha = Math.max(0, Math.min(fi, fo));
+            break;
+          }
+        }
+      }
+
+      if (activeText && alpha > 0.01) {
+        const txt = uppercase ? activeText.toUpperCase() : activeText;
+        const sub = uppercase ? subText.toUpperCase() : subText;
+        vctx.save();
+        vctx.globalAlpha = alpha;
+        vctx.textAlign = 'center';
+        vctx.textBaseline = 'middle';
+        vctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+        vctx.shadowBlur = 14;
+        vctx.shadowOffsetX = 4;
+        vctx.shadowOffsetY = 5;
+        vctx.fillStyle = '#ffffff';
+
+        const fontSize = isTitle ? Math.round(H * 0.135) : Math.round(H * 0.082);
+        vctx.font = `${fontSize}px RefBrushFont, Impact, sans-serif`;
+
+        const words = txt.split(/\s+/);
+        const lines = [];
+        let cur = words[0] || '';
+        for (let w = 1; w < words.length; w++) {
+          const cand = `${cur} ${words[w]}`;
+          if (vctx.measureText(cand).width <= W * 0.80) cur = cand;
+          else { lines.push(cur); cur = words[w]; }
+        }
+        lines.push(cur);
+
+        const lineH = fontSize * 1.18;
+        const startY = H * (sub ? 0.43 : 0.45) - ((lines.length - 1) * lineH) / 2;
+        lines.forEach((l, li) => vctx.fillText(l, W / 2, startY + li * lineH));
+
+        if (sub) {
+          const subSize = Math.round(H * 0.058);
+          vctx.font = `${subSize}px RefBrushFont, Impact, sans-serif`;
+          vctx.fillText(sub, W / 2, startY + lines.length * lineH + subSize * 0.35);
+        }
+        vctx.restore();
+      }
+
+      document.querySelectorAll('.lyric-row').forEach((row, idx) => {
+        row.classList.toggle('active', idx === activeIdx);
+      });
+    }
+
+    function drawLoop() {
+      const t = audioEl.currentTime || 0;
+      document.getElementById('timeReadout').textContent = `${fmtTime(t)} / ${fmtTime(state.duration)}`;
+      drawReferenceScene(t);
+      drawWaveform();
+      requestAnimationFrame(drawLoop);
+    }
+
+    function openRawLyricsModal() {
+      document.getElementById('rawLyricsTextarea').value = state.rawLyrics;
+      document.getElementById('rawModal').classList.add('open');
+    }
+    function closeRawLyricsModal() {
+      document.getElementById('rawModal').classList.remove('open');
+    }
+    async function applyRawLyricsOnly() {
+      state.rawLyrics = document.getElementById('rawLyricsTextarea').value;
+      const parsed = await fetch('/api/parse-lyrics', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lyrics_text: state.rawLyrics }),
+      }).then(r => r.json());
+      state.lines = parsed.lines || [];
+      renderLyricsList();
+      closeRawLyricsModal();
+    }
+    async function applyAndSyncRawLyrics() {
+      await applyRawLyricsOnly();
+      await runAutoSync();
+    }
+
+    async function exportSubs(fmt) {
+      if (!state.lines.length) return;
+      const res = await fetch('/api/export-subtitles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lines: state.lines, fmt }),
+      }).then(r => r.json());
+      const blob = new Blob([res.content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const base = (document.getElementById('titleInput').value || 'lyrics').toLowerCase().replace(/\s+/g, '_');
+      a.download = `${base}.${fmt}`;
+      a.click();
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+uploads/
+output/*.mp4
+output/preview_*.png

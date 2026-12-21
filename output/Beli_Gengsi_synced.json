@@ -1,0 +1,2172 @@
+[
+  {
+    "index": 0,
+    "text": "Lampu kota berkilau di balik kaca tinggi",
+    "section": "Verse 1",
+    "is_instrumental": false,
+    "start": 10.06,
+    "end": 12.86,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Lampu",
+        "start": 10.08,
+        "end": 10.453
+      },
+      {
+        "word": "kota",
+        "start": 10.486,
+        "end": 10.785
+      },
+      {
+        "word": "berkilau",
+        "start": 10.811,
+        "end": 11.408
+      },
+      {
+        "word": "di",
+        "start": 11.46,
+        "end": 11.609
+      },
+      {
+        "word": "balik",
+        "start": 11.622,
+        "end": 11.996
+      },
+      {
+        "word": "kaca",
+        "start": 12.028,
+        "end": 12.327
+      },
+      {
+        "word": "tinggi",
+        "start": 12.353,
+        "end": 12.801
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "text": "Sepatu kulit mengkilap melangkah tanpa bunyi",
+    "section": "Verse 1",
+    "is_instrumental": false,
+    "start": 13.13,
+    "end": 15.36,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Sepatu",
+        "start": 13.13,
+        "end": 13.349
+      },
+      {
+        "word": "kulit",
+        "start": 13.38,
+        "end": 13.674
+      },
+      {
+        "word": "mengkilap",
+        "start": 13.7,
+        "end": 14.231
+      },
+      {
+        "word": "melangkah",
+        "start": 14.277,
+        "end": 14.808
+      },
+      {
+        "word": "tanpa",
+        "start": 14.854,
+        "end": 15.149
+      },
+      {
+        "word": "bunyi",
+        "start": 15.174,
+        "end": 15.469
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "text": "Jam tangan melingkar, angka nolnya berderet",
+    "section": "Verse 1",
+    "is_instrumental": false,
+    "start": 15.63,
+    "end": 18.08,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Jam",
+        "start": 15.63,
+        "end": 15.693
+      },
+      {
+        "word": "tangan",
+        "start": 15.71,
+        "end": 16.105
+      },
+      {
+        "word": "melingkar,",
+        "start": 16.139,
+        "end": 16.798
+      },
+      {
+        "word": "angka",
+        "start": 16.855,
+        "end": 17.184
+      },
+      {
+        "word": "nolnya",
+        "start": 17.213,
+        "end": 17.608
+      },
+      {
+        "word": "berderet",
+        "start": 17.642,
+        "end": 18.169
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "text": "Sementara di meja, tagihan mulai menyeret",
+    "section": "Verse 1",
+    "is_instrumental": false,
+    "start": 20.31,
+    "end": 22.8,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Sementara",
+        "start": 20.445,
+        "end": 20.956
+      },
+      {
+        "word": "di",
+        "start": 21.0,
+        "end": 21.113
+      },
+      {
+        "word": "meja,",
+        "start": 21.123,
+        "end": 21.407
+      },
+      {
+        "word": "tagihan",
+        "start": 21.432,
+        "end": 21.829
+      },
+      {
+        "word": "mulai",
+        "start": 21.863,
+        "end": 22.147
+      },
+      {
+        "word": "menyeret",
+        "start": 22.172,
+        "end": 22.626
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "text": "Beli matcha ratusan ribu demi sebuah cerita",
+    "section": "Verse 1",
+    "is_instrumental": false,
+    "start": 22.92,
+    "end": 25.82,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Beli",
+        "start": 23.02,
+        "end": 23.289
+      },
+      {
+        "word": "matcha",
+        "start": 23.312,
+        "end": 23.715
+      },
+      {
+        "word": "ratusan",
+        "start": 23.75,
+        "end": 24.22
+      },
+      {
+        "word": "ribu",
+        "start": 24.261,
+        "end": 24.529
+      },
+      {
+        "word": "demi",
+        "start": 24.552,
+        "end": 24.821
+      },
+      {
+        "word": "sebuah",
+        "start": 24.844,
+        "end": 25.247
+      },
+      {
+        "word": "cerita",
+        "start": 25.282,
+        "end": 25.685
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "text": "Agar feed tetap rapi, terlihat penuh cinta",
+    "section": "Verse 1",
+    "is_instrumental": false,
+    "start": 26.18,
+    "end": 28.44,
+    "confidence": 0.967,
+    "words": [
+      {
+        "word": "Agar",
+        "start": 26.19,
+        "end": 26.419
+      },
+      {
+        "word": "feed",
+        "start": 26.439,
+        "end": 26.668
+      },
+      {
+        "word": "tetap",
+        "start": 26.688,
+        "end": 26.974
+      },
+      {
+        "word": "rapi,",
+        "start": 26.999,
+        "end": 27.285
+      },
+      {
+        "word": "terlihat",
+        "start": 27.31,
+        "end": 27.768
+      },
+      {
+        "word": "penuh",
+        "start": 27.808,
+        "end": 28.094
+      },
+      {
+        "word": "cinta",
+        "start": 28.119,
+        "end": 28.405
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "text": "Katanya investasi, katanya bangun koneksi",
+    "section": "Verse 1",
+    "is_instrumental": false,
+    "start": 28.79,
+    "end": 32.2,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Katanya",
+        "start": 28.79,
+        "end": 29.341
+      },
+      {
+        "word": "investasi,",
+        "start": 29.395,
+        "end": 30.275
+      },
+      {
+        "word": "katanya",
+        "start": 30.351,
+        "end": 30.968
+      },
+      {
+        "word": "bangun",
+        "start": 31.021,
+        "end": 31.549
+      },
+      {
+        "word": "koneksi",
+        "start": 31.595,
+        "end": 32.211
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "text": "Padahal saldo merah menunggu dieksekusi",
+    "section": "Verse 1",
+    "is_instrumental": false,
+    "start": 34.18,
+    "end": 37.36,
+    "confidence": 0.898,
+    "words": [
+      {
+        "word": "Padahal",
+        "start": 34.18,
+        "end": 34.702
+      },
+      {
+        "word": "saldo",
+        "start": 34.756,
+        "end": 35.2
+      },
+      {
+        "word": "merah",
+        "start": 35.239,
+        "end": 35.683
+      },
+      {
+        "word": "menunggu",
+        "start": 35.722,
+        "end": 36.432
+      },
+      {
+        "word": "dieksekusi",
+        "start": 36.494,
+        "end": 37.383
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "text": "Senyum manis terpasang di depan kamera",
+    "section": "Pre-Chorus",
+    "is_instrumental": false,
+    "start": 38.95,
+    "end": 42.08,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Senyum",
+        "start": 38.995,
+        "end": 39.504
+      },
+      {
+        "word": "manis",
+        "start": 39.548,
+        "end": 39.971
+      },
+      {
+        "word": "terpasang",
+        "start": 40.008,
+        "end": 40.771
+      },
+      {
+        "word": "di",
+        "start": 40.837,
+        "end": 41.007
+      },
+      {
+        "word": "depan",
+        "start": 41.022,
+        "end": 41.445
+      },
+      {
+        "word": "kamera",
+        "start": 41.482,
+        "end": 41.991
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "text": "Di balik layar, napas terasa sengsara",
+    "section": "Pre-Chorus",
+    "is_instrumental": false,
+    "start": 42.21,
+    "end": 44.7,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Di",
+        "start": 42.21,
+        "end": 42.296
+      },
+      {
+        "word": "balik",
+        "start": 42.309,
+        "end": 42.685
+      },
+      {
+        "word": "layar,",
+        "start": 42.718,
+        "end": 43.17
+      },
+      {
+        "word": "napas",
+        "start": 43.209,
+        "end": 43.586
+      },
+      {
+        "word": "terasa",
+        "start": 43.619,
+        "end": 44.071
+      },
+      {
+        "word": "sengsara",
+        "start": 44.11,
+        "end": 44.713
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "text": "Semua serba mahal, semua serba cepat",
+    "section": "Pre-Chorus",
+    "is_instrumental": false,
+    "start": 44.94,
+    "end": 47.26,
+    "confidence": 0.913,
+    "words": [
+      {
+        "word": "Semua",
+        "start": 44.94,
+        "end": 45.2
+      },
+      {
+        "word": "serba",
+        "start": 45.233,
+        "end": 45.613
+      },
+      {
+        "word": "mahal,",
+        "start": 45.646,
+        "end": 46.102
+      },
+      {
+        "word": "semua",
+        "start": 46.141,
+        "end": 46.521
+      },
+      {
+        "word": "serba",
+        "start": 46.554,
+        "end": 46.934
+      },
+      {
+        "word": "cepat",
+        "start": 46.967,
+        "end": 47.347
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "text": "Kita berlari kencang di tempat yang sempit dan padat",
+    "section": "Pre-Chorus",
+    "is_instrumental": false,
+    "start": 47.38,
+    "end": 50.96,
+    "confidence": 0.982,
+    "words": [
+      {
+        "word": "Kita",
+        "start": 47.38,
+        "end": 47.629
+      },
+      {
+        "word": "berlari",
+        "start": 47.656,
+        "end": 48.198
+      },
+      {
+        "word": "kencang",
+        "start": 48.245,
+        "end": 48.787
+      },
+      {
+        "word": "di",
+        "start": 48.834,
+        "end": 48.988
+      },
+      {
+        "word": "tempat",
+        "start": 49.002,
+        "end": 49.466
+      },
+      {
+        "word": "yang",
+        "start": 49.506,
+        "end": 49.816
+      },
+      {
+        "word": "sempit",
+        "start": 49.843,
+        "end": 50.307
+      },
+      {
+        "word": "dan",
+        "start": 50.347,
+        "end": 50.579
+      },
+      {
+        "word": "padat",
+        "start": 50.6,
+        "end": 50.986
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "text": "Selamat datang di panggung sandiwara elit",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 51.06,
+    "end": 53.1,
+    "confidence": 0.936,
+    "words": [
+      {
+        "word": "Selamat",
+        "start": 51.06,
+        "end": 51.393
+      },
+      {
+        "word": "datang",
+        "start": 51.426,
+        "end": 51.754
+      },
+      {
+        "word": "di",
+        "start": 51.783,
+        "end": 51.892
+      },
+      {
+        "word": "panggung",
+        "start": 51.902,
+        "end": 52.339
+      },
+      {
+        "word": "sandiwara",
+        "start": 52.377,
+        "end": 52.869
+      },
+      {
+        "word": "elit",
+        "start": 52.912,
+        "end": 53.131
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "text": "Gaya hidup melangit, ekonomi terhimpit",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 53.9,
+    "end": 57.1,
+    "confidence": 0.927,
+    "words": [
+      {
+        "word": "Gaya",
+        "start": 53.9,
+        "end": 54.168
+      },
+      {
+        "word": "hidup",
+        "start": 54.2,
+        "end": 54.66
+      },
+      {
+        "word": "melangit,",
+        "start": 54.7,
+        "end": 55.528
+      },
+      {
+        "word": "ekonomi",
+        "start": 55.6,
+        "end": 56.244
+      },
+      {
+        "word": "terhimpit",
+        "start": 56.3,
+        "end": 57.128
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "text": "Pesta di atas awan, dompet menjerit pelan",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 57.34,
+    "end": 61.18,
+    "confidence": 0.687,
+    "words": [
+      {
+        "word": "Pesta",
+        "start": 57.34,
+        "end": 57.756
+      },
+      {
+        "word": "di",
+        "start": 57.803,
+        "end": 58.017
+      },
+      {
+        "word": "atas",
+        "start": 58.036,
+        "end": 58.465
+      },
+      {
+        "word": "awan,",
+        "start": 58.502,
+        "end": 59.039
+      },
+      {
+        "word": "dompet",
+        "start": 59.085,
+        "end": 59.729
+      },
+      {
+        "word": "menjerit",
+        "start": 59.785,
+        "end": 60.643
+      },
+      {
+        "word": "pelan",
+        "start": 60.717,
+        "end": 61.253
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "text": "Beli gengsi hari ini, bayarnya bulan depan",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 61.44,
+    "end": 64.22,
+    "confidence": 0.791,
+    "words": [
+      {
+        "word": "Beli",
+        "start": 61.44,
+        "end": 61.621
+      },
+      {
+        "word": "gengsi",
+        "start": 61.648,
+        "end": 62.114
+      },
+      {
+        "word": "hari",
+        "start": 62.154,
+        "end": 62.465
+      },
+      {
+        "word": "ini,",
+        "start": 62.492,
+        "end": 62.803
+      },
+      {
+        "word": "bayarnya",
+        "start": 62.83,
+        "end": 63.452
+      },
+      {
+        "word": "bulan",
+        "start": 63.506,
+        "end": 63.894
+      },
+      {
+        "word": "depan",
+        "start": 63.928,
+        "end": 64.316
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "text": "Kita raja dan ratu di negeri penuh ilusi",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 64.52,
+    "end": 68.41,
+    "confidence": 0.46,
+    "words": [
+      {
+        "word": "Kita",
+        "start": 64.52,
+        "end": 64.857
+      },
+      {
+        "word": "raja",
+        "start": 64.897,
+        "end": 65.358
+      },
+      {
+        "word": "dan",
+        "start": 65.399,
+        "end": 65.745
+      },
+      {
+        "word": "ratu",
+        "start": 65.775,
+        "end": 66.237
+      },
+      {
+        "word": "di",
+        "start": 66.277,
+        "end": 66.508
+      },
+      {
+        "word": "negeri",
+        "start": 66.528,
+        "end": 67.22
+      },
+      {
+        "word": "penuh",
+        "start": 67.28,
+        "end": 67.858
+      },
+      {
+        "word": "ilusi",
+        "start": 67.908,
+        "end": 68.485
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "text": "Mewah di permukaan, krisis di dalam hati",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 69.07,
+    "end": 71.32,
+    "confidence": 0.853,
+    "words": [
+      {
+        "word": "Mewah",
+        "start": 69.07,
+        "end": 69.283
+      },
+      {
+        "word": "di",
+        "start": 69.313,
+        "end": 69.448
+      },
+      {
+        "word": "permukaan,",
+        "start": 69.46,
+        "end": 70.136
+      },
+      {
+        "word": "krisis",
+        "start": 70.195,
+        "end": 70.601
+      },
+      {
+        "word": "di",
+        "start": 70.636,
+        "end": 70.771
+      },
+      {
+        "word": "dalam",
+        "start": 70.783,
+        "end": 71.121
+      },
+      {
+        "word": "hati",
+        "start": 71.151,
+        "end": 71.421
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "text": "Diskon akhir bulan jadi penyelamat nyawa",
+    "section": "Verse 2",
+    "is_instrumental": false,
+    "start": 71.69,
+    "end": 73.62,
+    "confidence": 0.646,
+    "words": [
+      {
+        "word": "Diskon",
+        "start": 71.69,
+        "end": 71.95
+      },
+      {
+        "word": "akhir",
+        "start": 71.978,
+        "end": 72.249
+      },
+      {
+        "word": "bulan",
+        "start": 72.272,
+        "end": 72.543
+      },
+      {
+        "word": "jadi",
+        "start": 72.567,
+        "end": 72.783
+      },
+      {
+        "word": "penyelamat",
+        "start": 72.802,
+        "end": 73.344
+      },
+      {
+        "word": "nyawa",
+        "start": 73.391,
+        "end": 73.661
+      }
+    ]
+  },
+  {
+    "index": 19,
+    "text": "Tapi tas bermerek tetap harus dibawa",
+    "section": "Verse 2",
+    "is_instrumental": false,
+    "start": 73.79,
+    "end": 76.18,
+    "confidence": 0.955,
+    "words": [
+      {
+        "word": "Tapi",
+        "start": 73.79,
+        "end": 74.009
+      },
+      {
+        "word": "tas",
+        "start": 74.035,
+        "end": 74.263
+      },
+      {
+        "word": "bermerek",
+        "start": 74.283,
+        "end": 74.891
+      },
+      {
+        "word": "tetap",
+        "start": 74.944,
+        "end": 75.324
+      },
+      {
+        "word": "harus",
+        "start": 75.357,
+        "end": 75.736
+      },
+      {
+        "word": "dibawa",
+        "start": 75.77,
+        "end": 76.225
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "text": "Ngobrolin saham, kripto, dan liburan ke Eropa",
+    "section": "Verse 2",
+    "is_instrumental": false,
+    "start": 76.39,
+    "end": 78.76,
+    "confidence": 0.945,
+    "words": [
+      {
+        "word": "Ngobrolin",
+        "start": 76.39,
+        "end": 76.833
+      },
+      {
+        "word": "saham,",
+        "start": 76.88,
+        "end": 77.246
+      },
+      {
+        "word": "kripto,",
+        "start": 77.277,
+        "end": 77.703
+      },
+      {
+        "word": "dan",
+        "start": 77.74,
+        "end": 77.923
+      },
+      {
+        "word": "liburan",
+        "start": 77.939,
+        "end": 78.365
+      },
+      {
+        "word": "ke",
+        "start": 78.402,
+        "end": 78.524
+      },
+      {
+        "word": "Eropa",
+        "start": 78.534,
+        "end": 78.839
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "text": "Pulangnya naik ojol, lupa makan malam apa",
+    "section": "Verse 2",
+    "is_instrumental": false,
+    "start": 79.01,
+    "end": 81.28,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Pulangnya",
+        "start": 79.01,
+        "end": 79.481
+      },
+      {
+        "word": "naik",
+        "start": 79.533,
+        "end": 79.798
+      },
+      {
+        "word": "ojol,",
+        "start": 79.821,
+        "end": 80.152
+      },
+      {
+        "word": "lupa",
+        "start": 80.181,
+        "end": 80.446
+      },
+      {
+        "word": "makan",
+        "start": 80.469,
+        "end": 80.8
+      },
+      {
+        "word": "malam",
+        "start": 80.829,
+        "end": 81.16
+      },
+      {
+        "word": "apa",
+        "start": 81.189,
+        "end": 81.388
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "text": "Harga beras merangkak, pajak makin mencekik",
+    "section": "Verse 2",
+    "is_instrumental": false,
+    "start": 81.55,
+    "end": 83.92,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Harga",
+        "start": 81.55,
+        "end": 81.735
+      },
+      {
+        "word": "beras",
+        "start": 81.762,
+        "end": 82.082
+      },
+      {
+        "word": "merangkak,",
+        "start": 82.11,
+        "end": 82.749
+      },
+      {
+        "word": "pajak",
+        "start": 82.804,
+        "end": 83.124
+      },
+      {
+        "word": "makin",
+        "start": 83.152,
+        "end": 83.471
+      },
+      {
+        "word": "mencekik",
+        "start": 83.499,
+        "end": 84.011
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "text": "Tapi meja VIP tak pernah terlihat panik",
+    "section": "Verse 2",
+    "is_instrumental": false,
+    "start": 84.08,
+    "end": 86.54,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Tapi",
+        "start": 84.08,
+        "end": 84.292
+      },
+      {
+        "word": "meja",
+        "start": 84.318,
+        "end": 84.61
+      },
+      {
+        "word": "VIP",
+        "start": 84.635,
+        "end": 84.854
+      },
+      {
+        "word": "tak",
+        "start": 84.873,
+        "end": 85.092
+      },
+      {
+        "word": "pernah",
+        "start": 85.112,
+        "end": 85.55
+      },
+      {
+        "word": "terlihat",
+        "start": 85.588,
+        "end": 86.172
+      },
+      {
+        "word": "panik",
+        "start": 86.223,
+        "end": 86.588
+      }
+    ]
+  },
+  {
+    "index": 24,
+    "text": "Gelas kristal beradu, tawa terdengar nyaring",
+    "section": "Verse 2",
+    "is_instrumental": false,
+    "start": 86.83,
+    "end": 88.66,
+    "confidence": 0.898,
+    "words": [
+      {
+        "word": "Gelas",
+        "start": 86.83,
+        "end": 87.042
+      },
+      {
+        "word": "kristal",
+        "start": 87.061,
+        "end": 87.365
+      },
+      {
+        "word": "beradu,",
+        "start": 87.391,
+        "end": 87.695
+      },
+      {
+        "word": "tawa",
+        "start": 87.721,
+        "end": 87.895
+      },
+      {
+        "word": "terdengar",
+        "start": 87.91,
+        "end": 88.301
+      },
+      {
+        "word": "nyaring",
+        "start": 88.335,
+        "end": 88.639
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "text": "Menutupi kepala yang sebenarnya sedang pusing",
+    "section": "Verse 2",
+    "is_instrumental": false,
+    "start": 88.79,
+    "end": 91.92,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Menutupi",
+        "start": 88.925,
+        "end": 89.451
+      },
+      {
+        "word": "kepala",
+        "start": 89.497,
+        "end": 89.892
+      },
+      {
+        "word": "yang",
+        "start": 89.926,
+        "end": 90.189
+      },
+      {
+        "word": "sebenarnya",
+        "start": 90.212,
+        "end": 90.87
+      },
+      {
+        "word": "sedang",
+        "start": 90.927,
+        "end": 91.322
+      },
+      {
+        "word": "pusing",
+        "start": 91.356,
+        "end": 91.751
+      }
+    ]
+  },
+  {
+    "index": 26,
+    "text": "Senyum manis terpasang di depan kamera",
+    "section": "Pre-Chorus",
+    "is_instrumental": false,
+    "start": 93.05,
+    "end": 95.38,
+    "confidence": 0.958,
+    "words": [
+      {
+        "word": "Senyum",
+        "start": 93.065,
+        "end": 93.45
+      },
+      {
+        "word": "manis",
+        "start": 93.483,
+        "end": 93.804
+      },
+      {
+        "word": "terpasang",
+        "start": 93.832,
+        "end": 94.409
+      },
+      {
+        "word": "di",
+        "start": 94.459,
+        "end": 94.587
+      },
+      {
+        "word": "depan",
+        "start": 94.598,
+        "end": 94.919
+      },
+      {
+        "word": "kamera",
+        "start": 94.947,
+        "end": 95.332
+      }
+    ]
+  },
+  {
+    "index": 27,
+    "text": "Di balik layar, napas terasa sengsara",
+    "section": "Pre-Chorus",
+    "is_instrumental": false,
+    "start": 95.96,
+    "end": 98.24,
+    "confidence": 0.92,
+    "words": [
+      {
+        "word": "Di",
+        "start": 95.96,
+        "end": 96.003
+      },
+      {
+        "word": "balik",
+        "start": 96.015,
+        "end": 96.372
+      },
+      {
+        "word": "layar,",
+        "start": 96.403,
+        "end": 96.83
+      },
+      {
+        "word": "napas",
+        "start": 96.868,
+        "end": 97.224
+      },
+      {
+        "word": "terasa",
+        "start": 97.255,
+        "end": 97.683
+      },
+      {
+        "word": "sengsara",
+        "start": 97.72,
+        "end": 98.29
+      }
+    ]
+  },
+  {
+    "index": 28,
+    "text": "Semua serba mahal, semua serba cepat",
+    "section": "Pre-Chorus",
+    "is_instrumental": false,
+    "start": 98.42,
+    "end": 99.8,
+    "confidence": 0.767,
+    "words": [
+      {
+        "word": "Semua",
+        "start": 98.42,
+        "end": 98.561
+      },
+      {
+        "word": "serba",
+        "start": 98.582,
+        "end": 98.813
+      },
+      {
+        "word": "mahal,",
+        "start": 98.833,
+        "end": 99.111
+      },
+      {
+        "word": "semua",
+        "start": 99.135,
+        "end": 99.367
+      },
+      {
+        "word": "serba",
+        "start": 99.387,
+        "end": 99.618
+      },
+      {
+        "word": "cepat",
+        "start": 99.638,
+        "end": 99.87
+      }
+    ]
+  },
+  {
+    "index": 29,
+    "text": "Kita berlari kencang di tempat yang sempit dan padat",
+    "section": "Pre-Chorus",
+    "is_instrumental": false,
+    "start": 100.71,
+    "end": 104.48,
+    "confidence": 0.954,
+    "words": [
+      {
+        "word": "Kita",
+        "start": 100.725,
+        "end": 101.038
+      },
+      {
+        "word": "berlari",
+        "start": 101.065,
+        "end": 101.612
+      },
+      {
+        "word": "kencang",
+        "start": 101.66,
+        "end": 102.207
+      },
+      {
+        "word": "di",
+        "start": 102.255,
+        "end": 102.411
+      },
+      {
+        "word": "tempat",
+        "start": 102.425,
+        "end": 102.894
+      },
+      {
+        "word": "yang",
+        "start": 102.935,
+        "end": 103.248
+      },
+      {
+        "word": "sempit",
+        "start": 103.275,
+        "end": 103.744
+      },
+      {
+        "word": "dan",
+        "start": 103.785,
+        "end": 104.02
+      },
+      {
+        "word": "padat",
+        "start": 104.04,
+        "end": 104.431
+      }
+    ]
+  },
+  {
+    "index": 30,
+    "text": "Selamat datang di panggung sandiwara elit",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 104.53,
+    "end": 106.66,
+    "confidence": 0.949,
+    "words": [
+      {
+        "word": "Selamat",
+        "start": 104.53,
+        "end": 104.895
+      },
+      {
+        "word": "datang",
+        "start": 104.929,
+        "end": 105.263
+      },
+      {
+        "word": "di",
+        "start": 105.292,
+        "end": 105.404
+      },
+      {
+        "word": "panggung",
+        "start": 105.413,
+        "end": 105.859
+      },
+      {
+        "word": "sandiwara",
+        "start": 105.898,
+        "end": 106.399
+      },
+      {
+        "word": "elit",
+        "start": 106.443,
+        "end": 106.666
+      }
+    ]
+  },
+  {
+    "index": 31,
+    "text": "Gaya hidup melangit, ekonomi terhimpit",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 107.38,
+    "end": 110.74,
+    "confidence": 0.893,
+    "words": [
+      {
+        "word": "Gaya",
+        "start": 107.38,
+        "end": 107.744
+      },
+      {
+        "word": "hidup",
+        "start": 107.775,
+        "end": 108.23
+      },
+      {
+        "word": "melangit,",
+        "start": 108.269,
+        "end": 109.088
+      },
+      {
+        "word": "ekonomi",
+        "start": 109.159,
+        "end": 109.795
+      },
+      {
+        "word": "terhimpit",
+        "start": 109.851,
+        "end": 110.669
+      }
+    ]
+  },
+  {
+    "index": 32,
+    "text": "Pesta di atas awan, dompet menjerit pelan",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 110.82,
+    "end": 114.92,
+    "confidence": 0.947,
+    "words": [
+      {
+        "word": "Pesta",
+        "start": 110.82,
+        "end": 111.329
+      },
+      {
+        "word": "di",
+        "start": 111.377,
+        "end": 111.597
+      },
+      {
+        "word": "atas",
+        "start": 111.616,
+        "end": 112.055
+      },
+      {
+        "word": "awan,",
+        "start": 112.094,
+        "end": 112.643
+      },
+      {
+        "word": "dompet",
+        "start": 112.691,
+        "end": 113.35
+      },
+      {
+        "word": "menjerit",
+        "start": 113.407,
+        "end": 114.286
+      },
+      {
+        "word": "pelan",
+        "start": 114.363,
+        "end": 114.912
+      }
+    ]
+  },
+  {
+    "index": 33,
+    "text": "Beli gengsi hari ini, bayarnya bulan depan",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 115.21,
+    "end": 117.12,
+    "confidence": 0.657,
+    "words": [
+      {
+        "word": "Beli",
+        "start": 115.285,
+        "end": 115.465
+      },
+      {
+        "word": "gengsi",
+        "start": 115.481,
+        "end": 115.75
+      },
+      {
+        "word": "hari",
+        "start": 115.774,
+        "end": 115.954
+      },
+      {
+        "word": "ini,",
+        "start": 115.969,
+        "end": 116.149
+      },
+      {
+        "word": "bayarnya",
+        "start": 116.165,
+        "end": 116.525
+      },
+      {
+        "word": "bulan",
+        "start": 116.556,
+        "end": 116.781
+      },
+      {
+        "word": "depan",
+        "start": 116.801,
+        "end": 117.025
+      }
+    ]
+  },
+  {
+    "index": 34,
+    "text": "Kita raja dan ratu di negeri penuh ilusi",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 117.67,
+    "end": 121.9,
+    "confidence": 0.788,
+    "words": [
+      {
+        "word": "Kita",
+        "start": 117.67,
+        "end": 118.138
+      },
+      {
+        "word": "raja",
+        "start": 118.179,
+        "end": 118.652
+      },
+      {
+        "word": "dan",
+        "start": 118.693,
+        "end": 119.047
+      },
+      {
+        "word": "ratu",
+        "start": 119.078,
+        "end": 119.551
+      },
+      {
+        "word": "di",
+        "start": 119.592,
+        "end": 119.829
+      },
+      {
+        "word": "negeri",
+        "start": 119.849,
+        "end": 120.558
+      },
+      {
+        "word": "penuh",
+        "start": 120.62,
+        "end": 121.211
+      },
+      {
+        "word": "ilusi",
+        "start": 121.263,
+        "end": 121.854
+      }
+    ]
+  },
+  {
+    "index": 35,
+    "text": "Mewah di permukaan, krisis di dalam hati",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 121.94,
+    "end": 125.5,
+    "confidence": 0.927,
+    "words": [
+      {
+        "word": "Mewah",
+        "start": 121.94,
+        "end": 122.407
+      },
+      {
+        "word": "di",
+        "start": 122.449,
+        "end": 122.644
+      },
+      {
+        "word": "permukaan,",
+        "start": 122.661,
+        "end": 123.635
+      },
+      {
+        "word": "krisis",
+        "start": 123.72,
+        "end": 124.304
+      },
+      {
+        "word": "di",
+        "start": 124.355,
+        "end": 124.55
+      },
+      {
+        "word": "dalam",
+        "start": 124.567,
+        "end": 125.054
+      },
+      {
+        "word": "hati",
+        "start": 125.096,
+        "end": 125.486
+      }
+    ]
+  },
+  {
+    "index": 36,
+    "text": "Sampai kapan kita tukar tenang dengan pujian?",
+    "section": "Bridge",
+    "is_instrumental": false,
+    "start": 125.66,
+    "end": 128.08,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Sampai",
+        "start": 125.66,
+        "end": 125.945
+      },
+      {
+        "word": "kapan",
+        "start": 125.977,
+        "end": 126.281
+      },
+      {
+        "word": "kita",
+        "start": 126.308,
+        "end": 126.551
+      },
+      {
+        "word": "tukar",
+        "start": 126.572,
+        "end": 126.877
+      },
+      {
+        "word": "tenang",
+        "start": 126.903,
+        "end": 127.268
+      },
+      {
+        "word": "dengan",
+        "start": 127.3,
+        "end": 127.665
+      },
+      {
+        "word": "pujian?",
+        "start": 127.697,
+        "end": 128.123
+      }
+    ]
+  },
+  {
+    "index": 37,
+    "text": "Sampai kapan utang dibayar dengan senyuman?",
+    "section": "Bridge",
+    "is_instrumental": false,
+    "start": 128.23,
+    "end": 130.7,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Sampai",
+        "start": 128.23,
+        "end": 128.536
+      },
+      {
+        "word": "kapan",
+        "start": 128.569,
+        "end": 128.886
+      },
+      {
+        "word": "utang",
+        "start": 128.913,
+        "end": 129.231
+      },
+      {
+        "word": "dibayar",
+        "start": 129.258,
+        "end": 129.702
+      },
+      {
+        "word": "dengan",
+        "start": 129.741,
+        "end": 130.121
+      },
+      {
+        "word": "senyuman?",
+        "start": 130.154,
+        "end": 130.725
+      }
+    ]
+  },
+  {
+    "index": 38,
+    "text": "Lampu sorot padam, pesta pun usai sudah",
+    "section": "Bridge",
+    "is_instrumental": false,
+    "start": 130.84,
+    "end": 131.29,
+    "confidence": 0.46,
+    "words": [
+      {
+        "word": "Lampu",
+        "start": 130.84,
+        "end": 130.88
+      },
+      {
+        "word": "sorot",
+        "start": 130.865,
+        "end": 130.929
+      },
+      {
+        "word": "padam,",
+        "start": 130.934,
+        "end": 131.011
+      },
+      {
+        "word": "pesta",
+        "start": 131.018,
+        "end": 131.082
+      },
+      {
+        "word": "pun",
+        "start": 131.088,
+        "end": 131.128
+      },
+      {
+        "word": "usai",
+        "start": 131.13,
+        "end": 131.181
+      },
+      {
+        "word": "sudah",
+        "start": 131.185,
+        "end": 131.249
+      }
+    ]
+  },
+  {
+    "index": 39,
+    "text": "Yang tersisa hanya angka-angka yang bikin resah",
+    "section": "Bridge",
+    "is_instrumental": false,
+    "start": 131.37,
+    "end": 134.68,
+    "confidence": 1.0,
+    "words": [
+      {
+        "word": "Yang",
+        "start": 131.37,
+        "end": 131.41
+      },
+      {
+        "word": "tersisa",
+        "start": 131.37,
+        "end": 131.763
+      },
+      {
+        "word": "hanya",
+        "start": 131.818,
+        "end": 132.264
+      },
+      {
+        "word": "angka-angka",
+        "start": 132.303,
+        "end": 133.286
+      },
+      {
+        "word": "yang",
+        "start": 133.371,
+        "end": 133.728
+      },
+      {
+        "word": "bikin",
+        "start": 133.759,
+        "end": 134.206
+      },
+      {
+        "word": "resah",
+        "start": 134.245,
+        "end": 134.691
+      }
+    ]
+  },
+  {
+    "index": 40,
+    "text": "♪ Guitar / Synth Solo - Atmospheric & Moody ♪",
+    "section": "Guitar / Synth Solo - Atmospheric & Moody",
+    "is_instrumental": true,
+    "start": 134.688,
+    "end": 135.688,
+    "confidence": 0.9,
+    "words": []
+  },
+  {
+    "index": 41,
+    "text": "Selamat datang di panggung sandiwara elit",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 135.76,
+    "end": 140.925,
+    "confidence": 0.46,
+    "words": [
+      {
+        "word": "Selamat",
+        "start": 135.76,
+        "end": 135.864
+      },
+      {
+        "word": "datang",
+        "start": 135.961,
+        "end": 136.91
+      },
+      {
+        "word": "di",
+        "start": 136.993,
+        "end": 137.31
+      },
+      {
+        "word": "panggung",
+        "start": 137.337,
+        "end": 138.604
+      },
+      {
+        "word": "sandiwara",
+        "start": 138.714,
+        "end": 140.138
+      },
+      {
+        "word": "elit",
+        "start": 140.262,
+        "end": 140.896
+      }
+    ]
+  },
+  {
+    "index": 42,
+    "text": "Gaya hidup melangit, ekonomi terhimpit",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 141.19,
+    "end": 147.47,
+    "confidence": 0.46,
+    "words": [
+      {
+        "word": "Gaya",
+        "start": 141.327,
+        "end": 141.976
+      },
+      {
+        "word": "hidup",
+        "start": 142.034,
+        "end": 142.846
+      },
+      {
+        "word": "melangit,",
+        "start": 142.916,
+        "end": 144.38
+      },
+      {
+        "word": "ekonomi",
+        "start": 144.507,
+        "end": 145.644
+      },
+      {
+        "word": "terhimpit",
+        "start": 145.743,
+        "end": 147.207
+      }
+    ]
+  },
+  {
+    "index": 43,
+    "text": "Pesta di atas awan, dompet menjerit pelan",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 147.81,
+    "end": 154.375,
+    "confidence": 0.46,
+    "words": [
+      {
+        "word": "Pesta",
+        "start": 147.901,
+        "end": 148.739
+      },
+      {
+        "word": "di",
+        "start": 148.812,
+        "end": 149.149
+      },
+      {
+        "word": "atas",
+        "start": 149.178,
+        "end": 149.849
+      },
+      {
+        "word": "awan,",
+        "start": 149.907,
+        "end": 150.745
+      },
+      {
+        "word": "dompet",
+        "start": 150.819,
+        "end": 151.826
+      },
+      {
+        "word": "menjerit",
+        "start": 151.912,
+        "end": 153.256
+      },
+      {
+        "word": "pelan",
+        "start": 153.371,
+        "end": 154.21
+      }
+    ]
+  },
+  {
+    "index": 44,
+    "text": "Beli gengsi hari ini, bayarnya bulan depan",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 154.87,
+    "end": 159.0,
+    "confidence": 0.667,
+    "words": [
+      {
+        "word": "Beli",
+        "start": 154.925,
+        "end": 155.336
+      },
+      {
+        "word": "gengsi",
+        "start": 155.372,
+        "end": 155.988
+      },
+      {
+        "word": "hari",
+        "start": 156.042,
+        "end": 156.453
+      },
+      {
+        "word": "ini,",
+        "start": 156.488,
+        "end": 156.899
+      },
+      {
+        "word": "bayarnya",
+        "start": 156.935,
+        "end": 157.757
+      },
+      {
+        "word": "bulan",
+        "start": 157.828,
+        "end": 158.342
+      },
+      {
+        "word": "depan",
+        "start": 158.387,
+        "end": 158.9
+      }
+    ]
+  },
+  {
+    "index": 45,
+    "text": "Kita raja dan ratu di negeri penuh ilusi",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 159.59,
+    "end": 163.6,
+    "confidence": 0.652,
+    "words": [
+      {
+        "word": "Kita",
+        "start": 159.59,
+        "end": 160.002
+      },
+      {
+        "word": "raja",
+        "start": 160.042,
+        "end": 160.499
+      },
+      {
+        "word": "dan",
+        "start": 160.539,
+        "end": 160.882
+      },
+      {
+        "word": "ratu",
+        "start": 160.912,
+        "end": 161.369
+      },
+      {
+        "word": "di",
+        "start": 161.409,
+        "end": 161.637
+      },
+      {
+        "word": "negeri",
+        "start": 161.657,
+        "end": 162.343
+      },
+      {
+        "word": "penuh",
+        "start": 162.403,
+        "end": 162.974
+      },
+      {
+        "word": "ilusi",
+        "start": 163.024,
+        "end": 163.595
+      }
+    ]
+  },
+  {
+    "index": 46,
+    "text": "Mewah di permukaan, krisis di dalam hati",
+    "section": "Chorus",
+    "is_instrumental": false,
+    "start": 163.8,
+    "end": 168.508,
+    "confidence": 0.46,
+    "words": [
+      {
+        "word": "Mewah",
+        "start": 163.8,
+        "end": 164.382
+      },
+      {
+        "word": "di",
+        "start": 164.439,
+        "end": 164.702
+      },
+      {
+        "word": "permukaan,",
+        "start": 164.725,
+        "end": 166.04
+      },
+      {
+        "word": "krisis",
+        "start": 166.154,
+        "end": 166.942
+      },
+      {
+        "word": "di",
+        "start": 167.011,
+        "end": 167.274
+      },
+      {
+        "word": "dalam",
+        "start": 167.297,
+        "end": 167.954
+      },
+      {
+        "word": "hati",
+        "start": 168.011,
+        "end": 168.537
+      }
+    ]
+  },
+  {
+    "index": 47,
+    "text": "Kaca biru gedung tinggi...",
+    "section": "Outro",
+    "is_instrumental": false,
+    "start": 168.84,
+    "end": 170.18,
+    "confidence": 0.958,
+    "words": [
+      {
+        "word": "Kaca",
+        "start": 168.91,
+        "end": 169.102
+      },
+      {
+        "word": "biru",
+        "start": 169.119,
+        "end": 169.311
+      },
+      {
+        "word": "gedung",
+        "start": 169.327,
+        "end": 169.615
+      },
+      {
+        "word": "tinggi...",
+        "start": 169.64,
+        "end": 170.072
+      }
+    ]
+  },
+  {
+    "index": 48,
+    "text": "Kopi saset di pagi hari...",
+    "section": "Outro",
+    "is_instrumental": false,
+    "start": 171.05,
+    "end": 172.92,
+    "confidence": 0.87,
+    "words": [
+      {
+        "word": "Kopi",
+        "start": 171.05,
+        "end": 171.313
+      },
+      {
+        "word": "saset",
+        "start": 171.342,
+        "end": 171.765
+      },
+      {
+        "word": "di",
+        "start": 171.801,
+        "end": 171.97
+      },
+      {
+        "word": "pagi",
+        "start": 171.985,
+        "end": 172.323
+      },
+      {
+        "word": "hari...",
+        "start": 172.352,
+        "end": 172.944
+      }
+    ]
+  },
+  {
+    "index": 49,
+    "text": "Gaya elit, ekonomi sulit...",
+    "section": "Outro",
+    "is_instrumental": false,
+    "start": 173.04,
+    "end": 175.2,
+    "confidence": 0.885,
+    "words": [
+      {
+        "word": "Gaya",
+        "start": 173.04,
+        "end": 173.33
+      },
+      {
+        "word": "elit,",
+        "start": 173.36,
+        "end": 173.797
+      },
+      {
+        "word": "ekonomi",
+        "start": 173.835,
+        "end": 174.447
+      },
+      {
+        "word": "sulit...",
+        "start": 174.5,
+        "end": 175.199
+      }
+    ]
+  },
+  {
+    "index": 50,
+    "text": "Kita masih menari, di atas tali yang sempit.",
+    "section": "Outro",
+    "is_instrumental": false,
+    "start": 175.4,
+    "end": 177.66,
+    "confidence": 0.958,
+    "words": [
+      {
+        "word": "Kita",
+        "start": 175.4,
+        "end": 175.545
+      },
+      {
+        "word": "masih",
+        "start": 175.566,
+        "end": 175.872
+      },
+      {
+        "word": "menari,",
+        "start": 175.898,
+        "end": 176.327
+      },
+      {
+        "word": "di",
+        "start": 176.364,
+        "end": 176.486
+      },
+      {
+        "word": "atas",
+        "start": 176.497,
+        "end": 176.741
+      },
+      {
+        "word": "tali",
+        "start": 176.763,
+        "end": 177.007
+      },
+      {
+        "word": "yang",
+        "start": 177.029,
+        "end": 177.273
+      },
+      {
+        "word": "sempit.",
+        "start": 177.295,
+        "end": 177.723
+      }
+    ]
+  }
+]
